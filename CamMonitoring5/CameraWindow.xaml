@@ -1,0 +1,45 @@
+﻿<Window x:Class="CamMonitoring5.CameraWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:CamMonitoring5"
+        mc:Ignorable="d"
+        Title="Camera monitoring 5" Height="450" Width="700" Background="#FF060505" Loaded="Window_Loaded" Closing="Window_Closing" SizeChanged="Window_SizeChanged" LocationChanged="Window_LocationChanged" MouseWheel="Window_MouseWheel">
+    <Grid>
+        <Image x:Name="ImgStream" Stretch="Fill" Margin="10,50,10,10" />
+        <Canvas x:Name="MotionCanvas" Margin="10,50,10,10" IsHitTestVisible="False"/>
+        <Canvas x:Name="ExcludedCanvas" Background="Transparent" Margin="10,50,10,10" MouseLeftButtonDown="ExcludedCanvas_MouseLeftButtonDown" MouseMove="ExcludedCanvas_MouseMove" MouseLeftButtonUp="ExcludedCanvas_MouseLeftButtonUp">
+            <Canvas.ContextMenu>
+                <ContextMenu>
+                    <MenuItem x:Name="MenueOpenImgDir" Header="Open image dir" Click="OpenImgDir_Click" />
+                    <MenuItem x:Name="MenueDelImges" Header="Delete all images" Click="DelImgs_Click" />
+                    <MenuItem x:Name="MenueReset" Header="Reset" Click="Reset_Click" />
+                    <MenuItem x:Name="ClearMarker" Header="Clear all markers" Click="ClearMarkers_Click" />
+                    <MenuItem x:Name="Properties" Header="Properties" Click="Properties_Click" />
+                </ContextMenu>
+            </Canvas.ContextMenu>
+        </Canvas>
+        <TextBlock x:Name="TxtBlInfo" HorizontalAlignment="Left" Margin="10,6,0,0" Foreground="#FFF0D10E" TextWrapping="Wrap" Text="*" VerticalAlignment="Top"/>
+        <TextBlock x:Name="TxtBlFrameSize" HorizontalAlignment="Left" Margin="200,6,0,0" Foreground="#FFF0D10E" TextWrapping="Wrap" Text="*" VerticalAlignment="Top"/>
+        <TextBlock x:Name="TxtBlSavedImg" HorizontalAlignment="Left" Margin="10,23,0,0" TextWrapping="Wrap" Text="*" VerticalAlignment="Top" Foreground="#FFF9D805"/>
+        <TextBlock x:Name="TxtBlStatus" HorizontalAlignment="Left" Margin="289,6,0,0" Foreground="#FFF0D10E" TextWrapping="Wrap" Text="*" VerticalAlignment="Top"/>
+        <TextBlock x:Name="TxtBlTimeStamp" HorizontalAlignment="Left" Margin="199,23,0,10" Foreground="#FFF0D10E" TextWrapping="Wrap" Text="*" VerticalAlignment="Top"/>
+        <TextBlock x:Name="TxtBlInfo2" HorizontalAlignment="Left" Margin="560,23,0,0" Foreground="#FFF0D10E" TextWrapping="Wrap" Text="***" VerticalAlignment="Top"/>
+        <ProgressBar x:Name="ProgressMark" Minimum="0" Maximum="255" HorizontalAlignment="Left" Height="10" Margin="350,23,0,0" VerticalAlignment="Top" Width="200" Background="#FF88D8EA" Foreground="#FF399305">
+        </ProgressBar>
+        <ProgressBar x:Name="ProgressDiff" ToolTip="Sensitivity" Minimum="0" Maximum="255" HorizontalAlignment="Left" Height="10" Margin="350,23,0,0" VerticalAlignment="Top" Width="200" Background="#99E6E6E6" PreviewMouseLeftButtonUp="ProgressDiff_PreviewMouseLeftButtonUp">
+            <ProgressBar.Foreground>
+                <LinearGradientBrush EndPoint="219,0" StartPoint="0,0" MappingMode="Absolute">
+                    <GradientStop Color="Lime" Offset="0"/>
+                    <GradientStop Color="Lime" Offset="0.5"/>
+                    <GradientStop Color="Yellow" Offset="0.75"/>
+                    <GradientStop Color="Red" Offset="0.9"/>
+                    <GradientStop Color="Red" Offset="1"/>
+                </LinearGradientBrush>
+            </ProgressBar.Foreground>
+        </ProgressBar>
+        <CheckBox x:Name="ChkBoMotion" Content="Motion" IsChecked="True" HorizontalAlignment="Left" Margin="461,6,0,0" VerticalAlignment="Top" Checked="ChkBoMotion_Checked" Unchecked="ChkBoMotion_Unchecked" Foreground="#FFF0D10E"/>
+        <TextBlock x:Name="TxtBlNrMs" HorizontalAlignment="Left" Margin="560,5,0,0" Foreground="#FFF0D10E" TextWrapping="Wrap" Text="***" VerticalAlignment="Top"/>
+    </Grid>
+</Window>

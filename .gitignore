@@ -1,0 +1,29 @@
+# Visual Studio
+.vs/
+*.user
+*.suo
+
+# Build output
+bin/
+obj/
+
+# Debug symbols
+*.pdb
+
+# User-specific camera configuration
+*.cni
+
+# Runtime data
+LogHome/
+CameraMasks/
+Files/
+
+# Machine-specific settings
+memoryfile_CM5_*.txt
+
+# Allow an example configuration
+!Cams.example.cni
+
+# Visual Studio generated files
+*.cache
+*.sln.docstates

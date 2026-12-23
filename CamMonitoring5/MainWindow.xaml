@@ -1,0 +1,16 @@
+﻿<Window x:Class="CamMonitoring5.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:CamMonitoring5"
+        mc:Ignorable="d"
+        Title="Camera monitoring 5" Height="120" Width="550" Closing="Window_Closing" Background="#FF6394A6" Loaded="Window_Loaded">
+    <Grid>
+        <TextBlock HorizontalAlignment="Left" Margin="21,22,0,0" TextWrapping="Wrap" Text=" My WEB Cameras " VerticalAlignment="Top" Background="#FFF0D008"/>
+        <ComboBox x:Name="CoBoCam" HorizontalAlignment="Left" Margin="128,20,0,0" VerticalAlignment="Top" Width="235"/>
+        <Button x:Name="BtnOpenCam" Content="Open selected camera" HorizontalAlignment="Left" Margin="374,21,0,0" VerticalAlignment="Top" Width="155" Click="BtnOpenCam_Click" Background="#99DDDDDD"/>
+        <Button x:Name="BtnDelAllImg" Content="Del all img" HorizontalAlignment="Left" Margin="373,48,0,0" VerticalAlignment="Top" Width="75" Background="#99DDDDDD" Click="BtnDelAllImg_Click"/>
+        <Button x:Name="BtnAddCamera" Content="Add Camera" HorizontalAlignment="Left" Margin="454,48,0,0" VerticalAlignment="Top" Width="75" Background="#99DDDDDD" Click="BtnAddCamera_Click"/>
+    </Grid>
+</Window>
