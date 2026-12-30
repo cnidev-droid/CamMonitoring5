@@ -216,8 +216,8 @@ namespace CamMonitoring5
                     return new HttpCameraSource();
                 case 1://D-link HTTP
                     return new HttpCameraSource();
-                //case 2://Rtsp//Optional need some dll files, se RTSPFFmpeg.cs and RTSPCameraSource.cs
-                //return new RTSPCameraSource();
+                case 2://Rtsp//RTSP using RtspClientSharp and OpenH264
+                    return new RTSPCameraSource();
                 case 3://D-link HTTP pt
                     return new HttpCameraSource();
                 case 4://Usb

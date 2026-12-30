@@ -35,6 +35,7 @@ namespace CamMonitoring5
                 User = "",
                 Password = "",
                 VideoPath = "/stream2",
+                RtspQuality = 2,
                 UsbId = "NaN",
                 Left = 100,
                 Top = 100,
@@ -62,6 +63,7 @@ namespace CamMonitoring5
                 User = c.User,
                 Password = c.Password,
                 VideoPath = c.VideoPath,
+                RtspQuality = c.RtspQuality,
                 UsbId = c.UsbId,
                 Left = c.Left,
                 Top = c.Top,
@@ -87,6 +89,7 @@ namespace CamMonitoring5
             TxtHost.Text = editedConfig.Host ?? "";
             TxtPort.Text = editedConfig.Port.ToString();
             TxtVideoPath.Text = editedConfig.VideoPath ?? "";
+            CmbRtspQuality.SelectedIndex = editedConfig.RtspQuality;
             TxtUsbId.Text = editedConfig.UsbId ?? "";
             TxtUser.Text = editedConfig.User ?? "";
             PwdPassword.Password = editedConfig.Password ?? "";
@@ -107,6 +110,10 @@ namespace CamMonitoring5
                     break;
                 }
             }
+            TxtOpenH264Info.Visibility =
+                editedConfig.CameraType == 2
+                    ? Visibility.Visible
+                    : Visibility.Collapsed;
         }
 
         private void ChkShowPassword_Changed(
@@ -194,6 +201,7 @@ namespace CamMonitoring5
             editedConfig.Host = TxtHost.Text.Trim();
             editedConfig.Port = port;
             editedConfig.VideoPath = TxtVideoPath.Text.Trim();
+            editedConfig.RtspQuality = CmbRtspQuality.SelectedIndex;
             editedConfig.UsbId = TxtUsbId.Text.Trim();
             editedConfig.User = TxtUser.Text.Trim();
             editedConfig.Password = password;
@@ -272,6 +280,11 @@ namespace CamMonitoring5
             int cameraType;
             if (!int.TryParse(selected.Tag.ToString(), out cameraType))
                 return;
+
+            TxtOpenH264Info.Visibility =
+                cameraType == 2
+                    ? Visibility.Visible
+                    : Visibility.Collapsed;
 
             if (cameraType == 4) // USB
             {

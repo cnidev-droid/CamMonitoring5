@@ -39,7 +39,8 @@ namespace CamMonitoring5
             {
                 try
                 {
-                    WebRequestHandler handler = new WebRequestHandler();
+                    //WebRequestHandler handler = new WebRequestHandler();
+                    HttpClientHandler handler = new HttpClientHandler();
                     handler.Credentials =
                         new NetworkCredential(UserName, Password);
 

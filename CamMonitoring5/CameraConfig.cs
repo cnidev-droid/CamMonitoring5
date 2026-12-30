@@ -38,8 +38,12 @@ namespace CamMonitoring5
         public string SaveDirectory { get; set; }///SAVEDIR
         public int NrMsSave { get; set; }///NRMSSAVE
         public int NrRoll { get; set; }///NRROLL
+        public int RtspQuality { get; set; } = 2; // 0=Full, 1=HD, 2=Low
+
         // Hela ursprungliga raden från init-filen.
         public string OriginalLine { get; set; }
+
+
 
         public static CameraConfig FromLine(string line)
         {
@@ -96,6 +100,11 @@ namespace CamMonitoring5
             config.User = Get("/USER");
             config.Password = Get("/PASS");
             config.VideoPath = Get("/VIDEO") ?? "/stream2";
+            if (int.TryParse(Get("/RTSPQUALITY"), out int quality))
+            {
+                if (quality >= 0 && quality <= 2)
+                    config.RtspQuality = quality;
+            }
             config.SaveDirectory = Get("/SAVEDIR");
             config.WasOpen = bool.Parse(Get("/WASOPEN"));
             if (int.TryParse(Get("/JPGQ"), out int jpegQ))
@@ -145,6 +154,7 @@ namespace CamMonitoring5
                     " /PASS " + conf.Password +
                     " /URL " + conf.Host + ":" + conf.Port +
                     " /VIDEO " + conf.VideoPath +
+                    " /RTSPQUALITY " + conf.RtspQuality.ToString() +
                     " /CAMTYPE " + conf.CameraType +
                     " /WASOPEN " + conf.WasOpen.ToString() +
                     " /JPGQ " + conf.JpgQuality.ToString() +

@@ -29,6 +29,8 @@
             <RowDefinition Height="Auto"/>
             <RowDefinition Height="Auto"/>
             <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
             <RowDefinition Height="*"/>
             <RowDefinition Height="Auto"/>
         </Grid.RowDefinitions>
@@ -70,20 +72,40 @@
                    Text="Video path" Margin="0,5"/>
         <TextBox x:Name="TxtVideoPath" Grid.Row="5" Grid.Column="1"
                  Margin="0,3"/>
-
+        
         <TextBlock Grid.Row="6" Grid.Column="0"
-                   Text="USB device ID" Margin="0,5"/>
-        <TextBox x:Name="TxtUsbId" Grid.Row="6" Grid.Column="1"
-                 Margin="0,3"/>
+           Text="RTSP quality" Margin="0,5"/>
+        <ComboBox x:Name="CmbRtspQuality"
+          Grid.Row="6" Grid.Column="1"
+          Margin="0,3">
+            <ComboBoxItem Content="Full (2560 x 1440)" Tag="0"/>
+            <ComboBoxItem Content="HD (1280 x 720)" Tag="1"/>
+            <ComboBoxItem Content="Low (640 x 360)" Tag="2"/>
+        </ComboBox>
 
-        <TextBlock Grid.Row="7" Grid.Column="0"
-                   Text="User name" Margin="0,5"/>
-        <TextBox x:Name="TxtUser" Grid.Row="7" Grid.Column="1"
-                 Margin="0,3"/>
-
+        <TextBlock x:Name="TxtOpenH264Info"
+           Grid.Row="7"
+           Grid.Column="1"
+           Text="OpenH264 Video Codec provided by Cisco Systems, Inc."
+           TextWrapping="Wrap"
+           FontSize="10"
+           Foreground="DarkSlateGray"
+           Visibility="Collapsed"
+           Margin="0,3,0,6"/>
+        
         <TextBlock Grid.Row="8" Grid.Column="0"
+                   Text="USB device ID" Margin="0,5"/>
+        <TextBox x:Name="TxtUsbId" Grid.Row="8" Grid.Column="1"
+                 Margin="0,3"/>
+
+        <TextBlock Grid.Row="9" Grid.Column="0"
+                   Text="User name" Margin="0,5"/>
+        <TextBox x:Name="TxtUser" Grid.Row="9" Grid.Column="1"
+                 Margin="0,3"/>
+
+        <TextBlock Grid.Row="10" Grid.Column="0"
                    Text="Password" Margin="0,5"/>
-        <Grid Grid.Row="8" Grid.Column="1" Margin="0,3">
+        <Grid Grid.Row="10" Grid.Column="1" Margin="0,3">
             <Grid.ColumnDefinitions>
                 <ColumnDefinition Width="*"/>
                 <ColumnDefinition Width="Auto"/>
@@ -101,37 +123,37 @@
                       Unchecked="ChkShowPassword_Changed"/>
         </Grid>
 
-        <TextBlock Grid.Row="9" Grid.Column="0"
+        <TextBlock Grid.Row="11" Grid.Column="0"
                    Text="JPEG quality" Margin="0,5"/>
-        <TextBox x:Name="TxtJpgQuality" Grid.Row="9" Grid.Column="1"
+        <TextBox x:Name="TxtJpgQuality" Grid.Row="11" Grid.Column="1"
                  Margin="0,3"/>
 
-        <TextBlock Grid.Row="10" Grid.Column="0"
+        <TextBlock Grid.Row="12" Grid.Column="0"
                    Text="Motion detection" Margin="0,5"/>
-        <CheckBox x:Name="ChkMotionActive" Grid.Row="10"
+        <CheckBox x:Name="ChkMotionActive" Grid.Row="12"
                   Grid.Column="1" Content="Active" Margin="0,5"/>
 
-        <TextBlock Grid.Row="11" Grid.Column="0"
-                   Text="Sensitivity" Margin="0,5"/>
-        <TextBox x:Name="TxtSensitivity" Grid.Row="11"
-                 Grid.Column="1" Margin="0,3"/>
-
-        <TextBlock Grid.Row="12" Grid.Column="0"
-                   Text="Save directory" Margin="0,5"/>
-        <TextBox x:Name="TxtSaveDirectory" Grid.Row="12"
-                 Grid.Column="1" Margin="0,3"/>
-
         <TextBlock Grid.Row="13" Grid.Column="0"
-                   Text="Save interval (ms)" Margin="0,5"/>
-        <TextBox x:Name="TxtNrMsSave" Grid.Row="13"
+                   Text="Sensitivity" Margin="0,5"/>
+        <TextBox x:Name="TxtSensitivity" Grid.Row="13"
                  Grid.Column="1" Margin="0,3"/>
 
         <TextBlock Grid.Row="14" Grid.Column="0"
-                   Text="Nr roll" Margin="0,5"/>
-        <TextBox x:Name="TxtNrRoll" Grid.Row="14"
+                   Text="Save directory" Margin="0,5"/>
+        <TextBox x:Name="TxtSaveDirectory" Grid.Row="14"
                  Grid.Column="1" Margin="0,3"/>
 
-        <StackPanel Grid.Row="16" Grid.ColumnSpan="2"
+        <TextBlock Grid.Row="15" Grid.Column="0"
+                   Text="Save interval (ms)" Margin="0,5"/>
+        <TextBox x:Name="TxtNrMsSave" Grid.Row="15"
+                 Grid.Column="1" Margin="0,3"/>
+
+        <TextBlock Grid.Row="16" Grid.Column="0"
+                   Text="Nr roll" Margin="0,5"/>
+        <TextBox x:Name="TxtNrRoll" Grid.Row="16"
+                 Grid.Column="1" Margin="0,3"/>
+
+        <StackPanel Grid.Row="18" Grid.ColumnSpan="2"
                     Orientation="Horizontal"
                     HorizontalAlignment="Right" Margin="0,12,0,0">
             <Button Content="Save" Width="90" Margin="4"

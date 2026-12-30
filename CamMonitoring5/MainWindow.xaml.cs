@@ -85,7 +85,7 @@ namespace CamMonitoring5
                                 "// All addresses and credentials are fictitious." + Environment.NewLine +
                                 "// The USB example uses a non-existing device name intentionally." + Environment.NewLine +
                                 "//Tapo use RTSP and need some dll files to work." + Environment.NewLine + Environment.NewLine +
-                                "//LTWH 100 100 711 481 /NAME ExampleTapo /ID CAM01 /USBID NaN /USER username /PASS password /URL 192.0.2.10:554 /VIDEO /stream2 /CAMTYPE 2 /WASOPEN False /JPGQ 80 /MOTIONACTIVE False /SENSITIVITY 30 /SAVEDIR Files /NRMSSAVE 300 /NRROLL 5" + Environment.NewLine +
+                                "/LTWH 100 100 711 481 /NAME ExampleTapo /ID CAM01 /USBID NaN /USER username /PASS password /URL 192.0.2.10:554 /VIDEO /stream2 /CAMTYPE 2 /WASOPEN False /JPGQ 80 /MOTIONACTIVE False /SENSITIVITY 30 /SAVEDIR Files /NRMSSAVE 300 /NRROLL 5" + Environment.NewLine +
                                 "/LTWH 150 150 855 563 /NAME ExampleHTTP /ID CAM02 /USBID NaN /USER username /PASS password /URL 192.0.2.11:80 /VIDEO image /jpeg.cgi /CAMTYPE 1 /WASOPEN False /JPGQ 80 /MOTIONACTIVE False /SENSITIVITY 35 /SAVEDIR Files /NRMSSAVE 500 /NRROLL 5" + Environment.NewLine +
                                 "/LTWH 200 200 700 611 /NAME ExampleUSB /ID CAM03 /USBID USB Video Not Found /USER NaN /PASS NaN /URL nan: 554 /VIDEO NaN /CAMTYPE 4 /WASOPEN False /JPGQ 80 /MOTIONACTIVE False /SENSITIVITY 29 /SAVEDIR Files /NRMSSAVE 300 /NRROLL 5" + Environment.NewLine;
                     File.WriteAllText(cameraInfoFile, str);

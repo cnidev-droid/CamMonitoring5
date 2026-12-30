@@ -7,6 +7,13 @@
 bin/
 obj/
 
+# NuGet packages
+packages/
+
+# C++ build output
+/x64/
+/OpenH264Wrapper/x64/
+
 # Debug symbols
 *.pdb
 

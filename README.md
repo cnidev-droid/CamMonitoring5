@@ -39,6 +39,7 @@ CamMonitoring5 includes support for the following camera types:
 | Axis | HTTP | Pan, tilt and zoom |
 | D-Link | HTTP | — |
 | USB | USB | — |
+| RTSP | RTSP | — |
 | D-Link PT | HTTP | Pan and tilt |
 | Dahua | HTTP | Pan, tilt and zoom |
 
@@ -52,18 +53,21 @@ Video paths and CGI commands for PTZ control can be modified in the source code.
 
 Users familiar with their camera's video stream and control interface can therefore adapt the application to other camera models.
 
-### Optional RTSP Camera Support
+### RTSP Camera Support
 
-RTSP camera support is not included in the standard application build, but the source code is included in the repository.
+CamMonitoring5 supports RTSP cameras using RtspClientSharp and Cisco OpenH264.
 
-To enable RTSP support:
+The RTSP implementation is included in the project. However, the OpenH264 runtime DLL is not distributed with this repository.
 
-1. Obtain the required third-party DLL files listed in `RTSPFFmpeg.cs`.
-2. Add references to the required managed DLL files in the Visual Studio project.
-3. Include `RTSPFFmpeg.cs` and `RTSPCameraSource.cs` in the project.
-4. Enable the RTSP camera type in `CameraWindow.cs`.
+To enable RTSP streaming:
 
-The optional RTSP components are subject to their respective third-party licenses.
+1. Download the OpenH264 runtime DLL separately.
+2. Copy `openh264.dll` to the same directory as `CamMonitoring5.exe`.
+3. Build the `OpenH264Wrapper` C++ project included in the solution.
+
+The `OpenH264Wrapper.dll` is generated when building the C++ project and is placed alongside the application executable.
+
+The OpenH264 binary is subject to Cisco's OpenH264 license terms.
 
 ### Tapo Camera Requirements
 
@@ -111,8 +115,10 @@ There are two ways to configure your own cameras:
 
 For building the application:
 
-- Visual Studio 2019
+- Visual Studio 2026
 - .NET Framework 4.7.2 Developer Pack
+- Desktop development with C++
+- Windows SDK
 
 ### External Dependencies
 
@@ -122,16 +128,39 @@ The standard application requires:
 
 This DLL is included in the `External` directory. It may be freely used, copied, redistributed and included in other applications, including commercial software. Its source code is not included in this repository.
 
-No additional third-party DLL files are required to build or run the standard application.
+- `RtspClientSharp` version 1.3.3, obtained through NuGet.
+- Cisco OpenH264 runtime (`openh264.dll`), downloaded separately by the user.
+- `OpenH264Wrapper.dll`, built from the included C++ source code.
+
+The OpenH264 runtime is not included in this repository. Users must obtain it from the official Cisco OpenH264 distribution and comply with its license terms.
+
+Official download:
+https://github.com/cisco/openh264/releases
+
+Binary license:
+https://www.openh264.org/BINARY_LICENSE.txt
+
+The RtspClientSharp NuGet package is restored automatically when building the solution. The OpenH264 runtime DLL is only required when using RTSP cameras.
 
 ## Building the Application
 
 1. Clone or download the repository.
-2. Open `CamMonitoring5.sln` in Visual Studio 2019.
-3. Make sure the .NET Framework 4.7.2 Developer Pack is installed.
-4. Build the solution using the desired configuration (Debug or Release).
+2. Open `CamMonitoring5.sln` in Visual Studio 2026.
+3. Make sure the .NET Framework 4.7.2 Developer Pack and C++ build tools are installed.
+4. Build the solution using the `Release | x64` configuration.
+
+The solution contains two projects:
+
+- `CamMonitoring5` – the WPF application.
+- `OpenH264Wrapper` – the native C++ wrapper for OpenH264.
+
+The `OpenH264Wrapper.dll` is generated automatically when building the solution.
+
+The `openh264.dll` runtime library must be downloaded separately and copied to the same directory as `CamMonitoring5.exe`.
 
 The project references `ClassLibraryCni.dll` from the `External` directory.
+
+NuGet dependencies are restored automatically by Visual Studio.
 
 ## Image Browsing
 
