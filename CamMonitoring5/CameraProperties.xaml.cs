@@ -82,8 +82,6 @@ namespace CamMonitoring5
 
         private void Window_Loaded(object sender, RoutedEventArgs e)
         {
-            initializing = false;
-
             TxtName.Text = editedConfig.Name ?? "";
             TxtId.Text = editedConfig.Id ?? "";
             TxtHost.Text = editedConfig.Host ?? "";
@@ -110,10 +108,24 @@ namespace CamMonitoring5
                     break;
                 }
             }
-            TxtOpenH264Info.Visibility =
-                editedConfig.CameraType == 2
-                    ? Visibility.Visible
-                    : Visibility.Collapsed;
+
+            Visibility usbVisibility = editedConfig.CameraType == 4
+                ? Visibility.Visible
+                : Visibility.Collapsed;
+
+            TxtUsbIdLabel.Visibility = usbVisibility;
+            TxtUsbId.Visibility = usbVisibility;
+
+
+            Visibility rtspVisibility = editedConfig.CameraType == 2
+                ? Visibility.Visible
+                : Visibility.Collapsed;
+
+            TxtRtspQuality.Visibility = rtspVisibility;
+            CmbRtspQuality.Visibility = rtspVisibility;
+            TxtOpenH264Info.Visibility = rtspVisibility;
+
+            initializing = false;
         }
 
         private void ChkShowPassword_Changed(
@@ -280,6 +292,20 @@ namespace CamMonitoring5
             int cameraType;
             if (!int.TryParse(selected.Tag.ToString(), out cameraType))
                 return;
+
+            Visibility usbVisibility = cameraType == 4
+                ? Visibility.Visible
+                : Visibility.Collapsed;
+
+            TxtUsbIdLabel.Visibility = usbVisibility;
+            TxtUsbId.Visibility = usbVisibility;
+
+            Visibility rtspVisibility = cameraType == 2
+                ? Visibility.Visible
+                : Visibility.Collapsed;
+
+            TxtRtspQuality.Visibility = rtspVisibility;
+            CmbRtspQuality.Visibility = rtspVisibility;
 
             TxtOpenH264Info.Visibility =
                 cameraType == 2
