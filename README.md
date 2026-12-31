@@ -61,9 +61,10 @@ The RTSP implementation is included in the project. However, the OpenH264 runtim
 
 To enable RTSP streaming:
 
-1. Download the OpenH264 runtime DLL separately.
-2. Copy `openh264.dll` to the same directory as `CamMonitoring5.exe`.
-3. Build the `OpenH264Wrapper` C++ project included in the solution.
+1. Download the OpenH264 runtime DLL separately from Cisco.
+2. Rename `OpenH264-2.7.0-win64.dll` to `openh264.dll`.
+3. Copy `openh264.dll` to the same directory as `CamMonitoring5.exe`.
+4. Build the `OpenH264Wrapper` C++ project included in the solution.
 
 The `OpenH264Wrapper.dll` is generated when building the C++ project and is placed alongside the application executable.
 
@@ -156,7 +157,9 @@ The solution contains two projects:
 
 The `OpenH264Wrapper.dll` is generated automatically when building the solution.
 
-The `openh264.dll` runtime library must be downloaded separately and copied to the same directory as `CamMonitoring5.exe`.
+1. Download the OpenH264 runtime DLL separately from Cisco.
+2. Rename `OpenH264-2.7.0-win64.dll` to `openh264.dll`.
+3. Copy `openh264.dll` to the same directory as `CamMonitoring5.exe`.
 
 The project references `ClassLibraryCni.dll` from the `External` directory.
 
